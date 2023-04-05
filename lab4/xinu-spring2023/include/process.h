@@ -57,6 +57,7 @@ struct procent {		/* Entry in the process table		*/
 	uint32 	prchildcount;
 	pid32	prchildpid[NPROC];
 	uint16 	prchildstatus[NPROC];
+	void (*cbf)(void); // Add this line to include the callback function pointer
 };
 
 

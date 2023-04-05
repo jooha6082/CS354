@@ -3,9 +3,11 @@ extern void child_process(void);
 extern void parent(void);
 extern syscall cbchildregister (void (* cbf) (void));
 extern void (*child_callback)(void);
-extern void childfn(void);
 extern void childcb(void);
-void abc(void);
+extern process abc(void);
+extern void (*cb_func)(void);
+extern int flag;
+extern void mynonreentrant(void);
 
 /* in file mymotd.c */
 extern void mymotd(void);

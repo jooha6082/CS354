@@ -49,6 +49,8 @@ pid32	create(
 	prptr->prsem = -1;
 	prptr->prparent = (pid32)getpid();
 	prptr->prhasmsg = FALSE;
+	prptr->cbf = NULL;
+	
 
 	prptr->prchildcount = 0;
 	for (i = 0; i < NPROC; i++) {

@@ -6,6 +6,9 @@ sid32 print_sem;
 void (*child_callback)(void) = NULL;
 // Global variable to store child PID
 pid32 z;
+int _debug_var;
+int _debug_var2;
+
 
 process	main(void)
 {
@@ -22,41 +25,37 @@ process	main(void)
 
     if (cbchildregister(&childcb) == SYSERR) {
         kprintf("Callback function registration failed.\n");
-        exit();
+        return SYSERR;
     }
 
-    // Spawn child process and remember child PID in global variable z.
     z = create(abc, 1024, 20, "child", 0, NULL);
     kprintf("Child process created with PID: %d\n", z);
     resume(z);
 
-    // Then perform other tasks: does not call childcb() nor xchildwait().
-    // Example: loop 10 times with a sleep duration of 1 second.
-    int count = 0;
-    while (count < 10) {
-        sleepms(1000);
-        kprintf("Main process is still running, loop count: %d\n", count);
-        count++;
+
+    while (1) {
+    //    // kprintf("\n inside while\n");
     }
 
-    kprintf("Main process is done.\n");
+    //kprintf("It is ended\n");
+
     return OK;
 }
 
-void abc(void) {
+process abc(void) {
     kprintf("Child process %d is running.\n", getpid());
-    sleepms(5000);
+    //leepms(5000);
     kprintf("Child process %d will now exit.\n", getpid());
+
 }
 
 // Child callback function
 void childcb() {
-   int x;
+   kprintf("wow\n");
+   int32 x;
    x = xchildwait(1, z);
    kprintf("Child process %d has terminated.\n", x);
 }
-
-
 
 void child_process(void) {
     // //blocking

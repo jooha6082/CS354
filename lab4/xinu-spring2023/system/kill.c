@@ -26,6 +26,8 @@ syscall	kill(
         xdone();
     }
 
+    
+
     // Send the process termination message to the parent process
     send(prptr->prparent, pid);
     for (i = 0; i < 3; i++) {
@@ -35,10 +37,17 @@ syscall	kill(
 
     // Update parent process (prparent) status based on the child termination
     pid32 parentpid = prptr->prparent;
+
+
+
     if (parentpid != NULLPROC) {
         // kprintf("\nNOT IN NULLPROC\n");
         parentprptr = &proctab[parentpid];
-
+        kprintf("\nparent pid : %d\n", parentpid);
+        if (parentprptr->cbf != NULL) {
+            cb_func = parentprptr->cbf; // Call the parent's callback function
+            flag = 1;
+        }
         for (i = 0; i < NPROC; i++) {
             if (parentprptr->prchildpid[i] == pid) {
                 break;
@@ -58,9 +67,11 @@ syscall	kill(
         else if (parentprptr->prchildstatus[pid] == 2) {
             // kprintf("ITS IN ==2\nTHE PID IS: %d\n", pid);
             parentprptr->prchildstatus[pid] = 4;
+
             if (parentprptr->prstate == PR_CHLDWAIT) {
                 parentprptr->prstate = PR_READY;
                 insert(parentpid, readylist, parentprptr->prprio);
+
             }
         }
 

@@ -14,7 +14,7 @@ syscall xchildwait(uint16 mode, pid32 childpid) {
 
     // Check if the specified child PID belongs to the current process
     for (i = 0; i < NPROC; i++) {
-                    kprintf("\nNOT EVEN IN IFK\n");
+                    //kprintf("\nNOT EVEN IN IFK\n");
 
         if (parent_prptr->prchildpid[i] == childpid) {
             is_child = 1;
@@ -26,7 +26,10 @@ syscall xchildwait(uint16 mode, pid32 childpid) {
 
     // If the specified child PID is not a child of the current process, return an error
     if (!is_child) {
-                    kprintf("\nNOT IN IS-CHILD\n");
+                    kprintf("\nchild? %d\n", parent_prptr->prchildpid[i]);
+                    kprintf("currpid: %d\n", getpid());
+                    kprintf("childpid: %d\n", childpid);
+                    kprintf("\nWWQ IN IS-CHILD\n");
 
         return SYSERR;
     }

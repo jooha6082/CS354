@@ -1,13 +1,17 @@
 #include <xinu.h>
 
 void (*cb_func)(void) = NULL;
-pid32 cb_func_process = -1;
+int flag = 0;
 
 syscall cbchildregister(void (*cbf)(void)) {
-    if (cb_func != NULL) {
+    struct procent *prptr = &proctab[currpid];
+    if (prptr->cbf != NULL) {
+        kprintf("\nits in notntontontotn\n");
         return SYSERR;
     }
+    prptr->cbf = cbf;
     cb_func = cbf;
-    cb_func_process = currpid;
+    kprintf("\nflag:%d\n", flag);
+    kprintf("currpid: %d\n", currpid);
     return OK;
 }
